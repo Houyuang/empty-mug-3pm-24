@@ -14,6 +14,10 @@ if (!entry.startsWith("3 p.m.")) {
   console.error("subject check failed: no 3 p.m. anchor");
   process.exit(1);
 }
+if (entry.includes("  ") || !/[.!?]$/.test(entry)) {
+  console.error("form check failed: double space or missing final punctuation");
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output/entry.txt";
 const outPath = outDir.endsWith("entry.txt") ? outDir : join(outDir, "entry.txt");

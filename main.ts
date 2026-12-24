@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-// An empty mug texts at 3 p.m.; even the stapler is concerned.
-// Revision: timestamp first, stapler witness kept, plea last.
+// An empty mug texts at 3 p.m.; the stapler witness has leverage.
+// Revision r24-rework: stock phrase cut, blackmail turn added. Synced to entry.txt.
 const entry =
-  "3 p.m. and I am still empty; the stapler has seen things, but even it thinks you should refill me.";
+  "3 p.m. and still empty; the stapler watched you water the plant twice. Refill me, or we tell HR who broke the printer.";
 
 if (entry.length < 1 || entry.length > 160 || entry.includes("\n")) {
   console.error(`gate check failed: ${entry.length} chars`);
